@@ -9,6 +9,7 @@ import KizombaPage from './pages/Kizomba/kizombaPage.jsx';
 import WeddingDancePage from './pages/WeddingDance/WeddingDancePage.jsx';
 import KidsPage from './pages/Kids/KidsPage.jsx';
 import MixedPage from './pages/Mixed/MixedPage.jsx';
+import BeginnersPage from './pages/Beginners/BeginnersPage.jsx';
 import PrivateClassPage from './pages/PrivateClasses/PrivateClassPage.jsx';
 
 import AlexLazar from "./pages/Instructor/Alex_Lazar/alexlazar.jsx"; 
@@ -35,6 +36,7 @@ const routes = {
   '/bachata': BachataPage,
   '/kizomba': KizombaPage,
   '/curs-mixt': MixedPage,
+  '/incepatori': BeginnersPage,
   '/cursuri-private': PrivateClassPage,
   '/copii': KidsPage,
   '/dansul-mirilor': WeddingDancePage,
@@ -114,10 +116,12 @@ function App() {
   
   const PageComponent = routes[path] || NotFoundPage;
   const isHome = path === '/';
+  // The ads' landing page has its own header and one thing to do, so the site menu and sticky button stay out
+  const isLanding = path === '/incepatori';
 
   return (
     <div className="App" onClick={handleLinkClick}>
-      <Navbar isHome={isHome} />
+      {!isLanding && <Navbar isHome={isHome} />}
 
       <WorkInProgress isVisible={showWIP} onClose={closeWIP} onContact={openInscriere} />
       <ContactDialog request={contactRequest} onClose={() => setContactRequest(null)} />
@@ -125,8 +129,8 @@ function App() {
       <PageComponent openInscriere={openInscriere} />
 
       <Footer />
-      <StickyCta isKidsPage={path === '/copii'} />
-      <CookieConsent />
+      {!isLanding && <StickyCta isKidsPage={path === '/copii'} />}
+      <CookieConsent quiet={isLanding} />
     </div>
   );
 }

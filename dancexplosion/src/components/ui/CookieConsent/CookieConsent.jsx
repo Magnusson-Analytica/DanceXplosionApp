@@ -2,7 +2,9 @@ import React, { useState, useEffect } from 'react';
 import './CookieConsent.css';
 import { initAmplitude } from '../../../services/analytics';
 
-function CookieConsent() {
+// `quiet` (landing page): a small bar that appears once the visitor scrolls, instead of a popup.
+// Nothing optional runs before a choice either way.
+function CookieConsent({ quiet = false }) {
     const [isVisible, setIsVisible] = useState(false);
     const [showCustomize, setShowCustomize] = useState(false);
     
@@ -18,6 +20,12 @@ function CookieConsent() {
         // We use a new key 'cookieConsent' to store the JSON object
         const storedConsent = localStorage.getItem('cookieConsent');
         
+        if (!storedConsent && quiet) {
+            const show = () => { if (window.scrollY > 240) { setIsVisible(true); window.removeEventListener('scroll', show); } };
+            window.addEventListener('scroll', show, { passive: true });
+            return () => window.removeEventListener('scroll', show);
+        }
+
         if (!storedConsent) {
             // Delay appearance by 2 seconds as requested
             const timer = setTimeout(() => {
@@ -25,7 +33,7 @@ function CookieConsent() {
             }, 2000);
             return () => clearTimeout(timer);
         }
-    }, []);
+    }, [quiet]);
 
     const togglePreference = (key) => {
         if (key === 'necessary') return; 
@@ -66,6 +74,18 @@ function CookieConsent() {
     };
 
     if (!isVisible) return null;
+
+    if (quiet && !showCustomize) {
+        return (
+            <div className="cookie-bar" role="region" aria-label="Cookie-uri">
+                <p>Folosim cookie-uri de analiză doar dacă ești de acord. <button onClick={() => setShowCustomize(true)}>Personalizează</button></p>
+                <div>
+                    <button onClick={handleSavePreferences} className="cookie-btn btn-customize">Doar necesare</button>
+                    <button onClick={handleAcceptAll} className="cookie-btn btn-accept">Accept toate</button>
+                </div>
+            </div>
+        );
+    }
 
     return (
         <div className="cookie-modal-overlay">

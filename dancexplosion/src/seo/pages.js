@@ -34,6 +34,11 @@ export const pages = [
         description: "Nu te poți hotărî? Cursul mixt de salsa și bachata din Sibiu te învață ambele stiluri. Grupă nouă de începători din 12 ianuarie, fără partener.",
     },
     {
+        path: "/incepatori",
+        title: `Curs de salsa și bachata pentru începători în Sibiu${suffix}`,
+        description: "Grupă nouă de începători din 12 ianuarie, marți și joi la 19:00. Prima oră e gratuită. Nu ai nevoie de partener sau de experiență.",
+    },
+    {
         path: "/cursuri-private",
         title: `Lecții private de dans în Sibiu${suffix}`,
         description: "Lecții private de dans în Sibiu cu unul sau doi instructori, pentru o persoană sau un cuplu, de la 150 lei pe ședință. Program flexibil.",
