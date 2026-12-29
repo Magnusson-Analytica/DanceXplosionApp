@@ -11,11 +11,11 @@ const levels = [
 ];
 
 
-// Beginners join the waiting list for the October group; other levels ask about their level
+// Beginners join the waiting list for the next new group; other levels ask about their level
 const NEW_GROUP = newGroups[0];
 const joinNewGroup = (openInscriere) => openInscriere(waitlistMessage(NEW_GROUP), {
     title: `Lista de așteptare: ${NEW_GROUP.name}`,
-    subtitle: `Grupa nouă începe în ${NEW_GROUP.start}. Scrie-ne și te anunțăm înainte de start.`,
+    subtitle: `Grupa nouă începe ${NEW_GROUP.startsOn}. Scrie-ne și te anunțăm înainte de start.`,
 });
 const askAboutLevel = (openInscriere, level) => level.name === "Beginner"
     ? joinNewGroup(openInscriere)
@@ -34,7 +34,7 @@ function BachataPage({ openInscriere }) {
                         Stilul de dans social care pune accentul pe conexiunea cu partenerul, fluiditate și senzualitate.
                     </p>
                     <button onClick={() => joinNewGroup(openInscriere)} className="cta-page-main-bachata" style={{ border: 'none', cursor: 'pointer' }}>
-                        Înscrie-te în grupa din octombrie
+                        Înscrie-te în grupa din 12 ianuarie
                     </button>
                 </div>
             </section>
@@ -49,7 +49,7 @@ function BachataPage({ openInscriere }) {
                             <h3>{level.name}</h3>
                             <p>{level.description}</p>
                             <button className="cta-level-bachata" onClick={() => askAboutLevel(openInscriere, level)}>
-                                {level.name === "Beginner" ? "Grupa nouă din octombrie" : `Detalii ${level.name}`}
+                                {level.name === "Beginner" ? "Grupa nouă din 12 ianuarie" : `Detalii ${level.name}`}
                             </button>
                         </div>
                     ))}
@@ -63,7 +63,7 @@ function BachataPage({ openInscriere }) {
                     <p className="mixt-description-bachata">
                         Combină bazele Salsa și Bachata într-un singur program accelerat. Excelent pentru un start rapid!
                     </p>
-                    <button className="cta-mixt-bachata" onClick={() => openInscriere(waitlistMessage(newGroups[0]))}>Salsa & Bachata din octombrie</button>
+                    <button className="cta-mixt-bachata" onClick={() => openInscriere(waitlistMessage(newGroups[0]))}>Salsa & Bachata din 12 ianuarie</button>
                 </div>
             </section>
         </div>

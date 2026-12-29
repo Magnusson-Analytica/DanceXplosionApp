@@ -41,7 +41,7 @@ const faqs = [
     },
     {
         q: "Trebuie să știu deja să dansez?",
-        a: "Nu. În octombrie pornim grupe noi de începători la salsa și bachata și la kizomba, pentru oameni care n-au mai dansat. Intră pe lista de așteptare și te anunțăm înainte de start.",
+        a: "Nu. În ianuarie pornim grupe noi de începători la salsa și bachata și la kizomba, pentru oameni care n-au mai dansat. Intră pe lista de așteptare și te anunțăm înainte de start.",
         link: { href: "/#grupe-noi", label: "Intră pe lista de așteptare" },
     },
     {
@@ -59,12 +59,12 @@ const faqs = [
     },
     {
         q: "Ce curs să aleg?",
-        a: "Dacă n-ai mai dansat, alege una dintre grupele noi din octombrie: Salsa & Bachata Începători sau Kizomba Începători. Grupele deja începute nu mai primesc începători. Dacă dansezi deja, alege nivelul potrivit din orar. Nu știi ce nivel ai? Scrie-ne și te ajutăm să alegi.",
+        a: "Dacă n-ai mai dansat, alege una dintre grupele noi din ianuarie: Salsa & Bachata Începători sau Kizomba Începători. Grupele deja începute nu mai primesc începători. Dacă dansezi deja, alege nivelul potrivit din orar. Nu știi ce nivel ai? Scrie-ne și te ajutăm să alegi.",
         link: { href: "/#grupe-noi", label: "Vezi grupele noi" },
     },
     {
         q: "Aveți cursuri pentru copii?",
-        a: "Da, avem grupe pe vârste: 4-6 ani, 7-9 ani și 10-15 ani, după-amiaza. Înscrierile pentru copii se fac la DanceLand Open Weekend, pe 17-18 octombrie 2026.",
+        a: "Da, avem grupe pe vârste: 4-6 ani, 7-9 ani și 10-15 ani, după-amiaza. Scrie-ne și programăm o oră de probă la grupa potrivită.",
         link: { href: "/copii", label: "Vezi cursurile pentru copii" },
     },
     {
@@ -74,7 +74,7 @@ const faqs = [
     },
     {
         q: "Cum rezerv prima oră?",
-        a: "Dacă ești începător, intră pe lista de așteptare pentru grupele noi din octombrie; prima oră e gratuită. Dacă dansezi deja, apasă pe ora care îți convine din orar și ne scrii pe WhatsApp. Poți să ne și suni la 0751 327 415.",
+        a: "Dacă ești începător, intră pe lista de așteptare pentru grupele noi din ianuarie; prima oră e gratuită. Dacă dansezi deja, apasă pe ora care îți convine din orar și ne scrii pe WhatsApp. Poți să ne și suni la 0751 327 415.",
     },
 ];
 
@@ -83,7 +83,7 @@ function PricingFaq() {
         <section className="pricing-faq-section" id="preturi">
             <h2 className="section-heading-dark">Prețuri</h2>
             <p className="pricing-free">
-                Prima oră este <strong>gratuită</strong>. Grupele noi de începători pornesc în octombrie.
+                Prima oră este <strong>gratuită</strong>. Grupele noi de începători pornesc în ianuarie.
             </p>
             <div className="pricing-cards">
                 {priceGroups.map((group) => (
@@ -102,7 +102,7 @@ function PricingFaq() {
                 ))}
             </div>
             <a href="/#grupe-noi" className="pricing-cta">
-                Înscrie-te la grupele din octombrie
+                Înscrie-te la grupele din ianuarie
             </a>
 
             <h2 className="section-heading-dark faq-heading" id="intrebari">Întrebări frecvente</h2>
