@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import './CookieConsent.css';
-import { initAmplitude } from '../../../services/analytics';
+import { initAmplitude, stopAmplitude } from '../../../services/analytics';
+import { COOKIE_SETTINGS_EVENT } from './cookieSettings';
 
-// `quiet` (landing page): a small bar that appears once the visitor scrolls, instead of a popup.
+// `quiet` (landing page): a small bar instead of a popup, placed where it never covers the sign-up form.
 // Nothing optional runs before a choice either way.
 function CookieConsent({ quiet = false }) {
     const [isVisible, setIsVisible] = useState(false);
@@ -20,20 +21,28 @@ function CookieConsent({ quiet = false }) {
         // We use a new key 'cookieConsent' to store the JSON object
         const storedConsent = localStorage.getItem('cookieConsent');
         
-        if (!storedConsent && quiet) {
-            const show = () => { if (window.scrollY > 240) { setIsVisible(true); window.removeEventListener('scroll', show); } };
-            window.addEventListener('scroll', show, { passive: true });
-            return () => window.removeEventListener('scroll', show);
-        }
-
         if (!storedConsent) {
-            // Delay appearance by 2 seconds as requested
+            // Delay appearance by 2 seconds as requested; the landing page's bar is smaller and comes sooner
             const timer = setTimeout(() => {
                 setIsVisible(true);
-            }, 2000);
+            }, quiet ? 1000 : 2000);
             return () => clearTimeout(timer);
         }
     }, [quiet]);
+
+    // "Setări cookie-uri" in the footer: show the current choice and let people change it
+    useEffect(() => {
+        const open = () => {
+            try {
+                const stored = JSON.parse(localStorage.getItem('cookieConsent')) || {};
+                setPreferences({ necessary: true, functionality: !!stored.functionality, analytics: !!stored.analytics, marketing: !!stored.marketing });
+            } catch { /* keep the defaults */ }
+            setShowCustomize(true);
+            setIsVisible(true);
+        };
+        window.addEventListener(COOKIE_SETTINGS_EVENT, open);
+        return () => window.removeEventListener(COOKIE_SETTINGS_EVENT, open);
+    }, []);
 
     const togglePreference = (key) => {
         if (key === 'necessary') return; 
@@ -68,9 +77,12 @@ function CookieConsent({ quiet = false }) {
         // Only initialize Amplitude if the analytics category was accepted
         if (consentData.analytics) {
             initAmplitude();
+        } else {
+            stopAmplitude();
         }
 
         setIsVisible(false);
+        setShowCustomize(false);
     };
 
     if (!isVisible) return null;
@@ -155,7 +167,7 @@ function CookieConsent({ quiet = false }) {
                             <div className="cookie-toggle-row">
                                 <div className="toggle-info">
                                     <span className="toggle-label">Analiză și Trafic</span>
-                                    <span className="toggle-desc">Colectăm date anonime pentru a îmbunătăți site-ul.</span>
+                                    <span className="toggle-desc">Vedem ce pagini și butoane folosești, inclusiv prin înregistrări ale vizitei, ca să îmbunătățim site-ul.</span>
                                 </div>
                                 <label className="toggle-switch">
                                     <input 

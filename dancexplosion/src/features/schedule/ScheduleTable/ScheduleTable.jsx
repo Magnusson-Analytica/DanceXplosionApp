@@ -108,9 +108,17 @@ const getSlotRequest = (item, day, hall) => {
     }];
 };
 
+const getSlotEnquiry = (item) => {
+    const style = ['salsa', 'bachata', 'kizomba'].find((name) => item.name.toLowerCase().includes(name));
+    let enquiry_topic = style || 'other_class';
+    if (item.level === KIDS_LEVEL) enquiry_topic = 'kids';
+    if (item.level === BEGINNER_LEVEL) enquiry_topic = style === 'kizomba' ? 'kizomba_beginners' : 'salsa_bachata_beginners';
+    return { enquiry_topic, enquiry_detail: item.name, cta_location: 'timetable' };
+};
+
 function ScheduleTable({ openInscriere }) {
     return (
-        <section className="schedule-section">
+        <section className="schedule-section" data-section="timetable">
             <h2 className="section-heading-dark">Program Cursuri</h2>
 
             {scheduleData.map((hallGroup) => (
@@ -123,7 +131,10 @@ function ScheduleTable({ openInscriere }) {
                                 <div className="class-list">
                                     {classes.length > 0 ? (
                                         classes.map((item, index) => {
-                                            const run = () => openInscriere(...getSlotRequest(item, day, hallGroup.hall));
+                                            const run = () => {
+                                                const [message, dialog] = getSlotRequest(item, day, hallGroup.hall);
+                                                openInscriere(message, { ...dialog, enquiry: getSlotEnquiry(item) });
+                                            };
                                             return (
                                                 <div 
                                                     key={index} 

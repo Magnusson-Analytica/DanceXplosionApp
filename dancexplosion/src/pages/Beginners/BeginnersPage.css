@@ -135,6 +135,4 @@
 @media (prefers-reduced-motion: reduce) {
     .inc * { transition: none !important; }
 }
-.inc-hint a { white-space: nowrap; }
-/* One thing at a time at the bottom of a phone screen: the cookie notice first, then the button */
-body:has(.cookie-bar) .inc-bar { transform: translateY(110%); }
+.inc-retry { padding: 4px 2px; border: 0; background: none; color: var(--ink); font-size: inherit; text-decoration: underline; text-underline-offset: 0.2em; white-space: nowrap; cursor: pointer; }

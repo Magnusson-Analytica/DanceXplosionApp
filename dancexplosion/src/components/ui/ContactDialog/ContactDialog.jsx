@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import './ContactDialog.css';
+import { trackContactOpened } from '../../../services/analytics';
 import { whatsappUrl, PHONE_TEL, PHONE_DISPLAY } from '../../../contact';
 
 // Desktop fallback for WhatsApp CTAs: WhatsApp Web, a phone call, and an optional
@@ -14,7 +15,8 @@ function ContactDialog({ request, onClose }) {
 
     if (!request) return null;
 
-    const openAndClose = (url) => {
+    const openAndClose = (url, channel) => {
+        trackContactOpened(channel, request.enquiry);
         window.open(url, '_blank', 'noopener');
         onClose();
     };
@@ -23,6 +25,7 @@ function ContactDialog({ request, onClose }) {
         <div className="contact-overlay" onClick={onClose}>
             <div
                 className="contact-dialog"
+                data-area="contact_window"
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="contact-dialog-title"
@@ -34,18 +37,22 @@ function ContactDialog({ request, onClose }) {
 
                 <div className="contact-options">
                     {request.extra && (
-                        <button className="contact-option primary" onClick={() => openAndClose(request.extra.url)}>
+                        <button className="contact-option primary" onClick={() => openAndClose(request.extra.url, 'registration_form')}>
                             {request.extra.label}
                         </button>
                     )}
                     <button
                         className={`contact-option ${request.extra ? '' : 'primary'}`}
-                        onClick={() => openAndClose(whatsappUrl(request.message))}
+                        onClick={() => openAndClose(whatsappUrl(request.message), 'whatsapp')}
                         autoFocus
                     >
                         Scrie-ne pe WhatsApp
                     </button>
-                    <a className="contact-option" href={`tel:${PHONE_TEL}`} onClick={onClose}>
+                    <a
+                        className="contact-option"
+                        href={`tel:${PHONE_TEL}`}
+                        onClick={() => { trackContactOpened('phone', request.enquiry); onClose(); }}
+                    >
                         Sună-ne: {PHONE_DISPLAY}
                     </a>
                 </div>

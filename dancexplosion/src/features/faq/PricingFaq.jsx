@@ -85,7 +85,7 @@ function PricingFaq() {
             <p className="pricing-free">
                 Prima oră este <strong>gratuită</strong>. Grupele noi de începători pornesc în ianuarie.
             </p>
-            <div className="pricing-cards">
+            <div className="pricing-cards" data-section="prices">
                 {priceGroups.map((group) => (
                     <div key={group.title} className="pricing-card">
                         <h3 className="pricing-title">{group.title}</h3>
@@ -106,7 +106,7 @@ function PricingFaq() {
             </a>
 
             <h2 className="section-heading-dark faq-heading" id="intrebari">Întrebări frecvente</h2>
-            <div className="faq-list">
+            <div className="faq-list" data-section="questions">
                 {faqs.map((item) => (
                     <details key={item.q} className="faq-item">
                         <summary className="faq-question">{item.q}</summary>

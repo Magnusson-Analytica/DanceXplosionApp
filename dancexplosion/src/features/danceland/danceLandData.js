@@ -1,3 +1,5 @@
+import { trackEnquiryStarted, trackContactOpened } from '../../services/analytics';
+
 // Single source for DanceLand details, shared by the home page, the kids page
 // and the future DanceLand landing page
 
@@ -9,7 +11,12 @@ export const isDanceLandUpcoming = () => new Date() < DANCELAND_ENDS_AT;
 
 // Registration happens through the Google Form
 export const DANCELAND_FORM_URL = "https://forms.gle/SnJQuzAQbRR5zuRy9";
-export const openDanceLandForm = () => window.open(DANCELAND_FORM_URL, '_blank', 'noopener');
+export const openDanceLandForm = () => {
+    const enquiry = { enquiry_topic: 'kids_open_weekend', cta_location: 'danceland' };
+    trackEnquiryStarted(enquiry);
+    trackContactOpened('registration_form', enquiry);
+    window.open(DANCELAND_FORM_URL, '_blank', 'noopener');
+};
 
 export const danceLandIntro =
     "O lume unde pasiunea pentru dans prinde viață, unde se descoperă talentele celor mici " +

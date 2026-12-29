@@ -13,7 +13,7 @@ function PrivateClassPage({ openInscriere }) {
                         Te-ai gândit vreodată să dansezi dar nu ai știut niciodată ce te pasionează? 
                         Contactează-ne pentru un curs exclusiv, special pentru tine, în care îți poți dezvolta mișcările.
                     </p>
-                    <button onClick={openInscriere} className="cta-page-main-private">
+                    <button onClick={() => openInscriere(undefined, { enquiry: { enquiry_topic: 'private_lessons', cta_location: 'hero' } })} className="cta-page-main-private">
                         Contactează-ne
                     </button>
                 </div>

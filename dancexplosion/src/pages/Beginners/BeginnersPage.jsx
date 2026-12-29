@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { track } from '@amplitude/analytics-browser';
+import { track, trackEnquiryStarted, trackContactOpened, cameFromAd } from '../../services/analytics';
 import './BeginnersPage.css';
 import { newGroups } from '../../features/newGroups/newGroupsData';
 import { whatsappUrl, PHONE_TEL, PHONE_DISPLAY } from '../../contact';
@@ -18,9 +18,9 @@ const reviews = [
 ];
 
 const COMPANY = [
-    { label: 'Singur(ă)', message: 'Vin singur(ă).' },
-    { label: 'În pereche', message: 'Venim în pereche.' },
-    { label: 'Cu prieteni', message: 'Vin cu prieteni.' },
+    { id: 'alone', label: 'Singur(ă)', message: 'Vin singur(ă).' },
+    { id: 'couple', label: 'În pereche', message: 'Venim în pereche.' },
+    { id: 'friends', label: 'Cu prieteni', message: 'Vin cu prieteni.' },
 ];
 
 const questions = [
@@ -30,9 +30,9 @@ const questions = [
     { q: 'Cât costă după prima oră?', a: '240 lei pe lună, pentru două ore pe săptămână. Plătești doar dacă vrei să continui.' },
 ];
 
-// Lets the school see in WhatsApp which conversations started from an ad
-const cameFromAd = () => /(^|[?&])(utm_source|utm_campaign|fbclid)=/.test(window.location.search);
+const ENQUIRY = { enquiry_topic: 'salsa_bachata_beginners', cta_location: 'landing_form' };
 
+// The last sentence lets the school see in WhatsApp which conversations started from an ad
 const buildMessage = ({ name, company, upcoming }) => {
     const visit = upcoming
         ? 'Vreau să vin la prima oră gratuită de salsa și bachata, marți, 12 ianuarie, la 19:00.'
@@ -57,21 +57,36 @@ function SignUpForm({ upcoming, formRef }) {
     const [missing, setMissing] = useState(false);
     const [sentUrl, setSentUrl] = useState(null);
     const nameInput = useRef(null);
+    const startedForm = useRef(false);
+
+    const start = () => {
+        if (startedForm.current) return;
+        startedForm.current = true;
+        trackEnquiryStarted(ENQUIRY);
+    };
 
     const submit = (e) => {
         e.preventDefault();
+        start();
         const clean = name.trim();
         if (!clean) {
             setMissing(true);
+            track('Form Error Shown', { error_type: 'missing_name', cta_location: 'landing_form' });
             nameInput.current.focus();
             return;
         }
         const url = whatsappUrl(buildMessage({ name: clean, company, upcoming }));
-        // Does nothing unless the visitor accepted analytics cookies. The name is never sent.
-        track('Beginner Sign Up Started', { company: company.label, from_ad: cameFromAd() });
+        // The name goes only to WhatsApp, never to our statistics
+        trackContactOpened('whatsapp', { ...ENQUIRY, coming_as: company.id });
         setSentUrl(url);
         // In the Instagram and Facebook browsers a new window can be blocked, so go there directly
         if (!window.open(url, '_blank')) window.location.href = url;
+    };
+
+    // A button, not a link: the address holds the visitor's name and links are recorded in our statistics
+    const reopen = () => {
+        track('WhatsApp Retry Clicked', ENQUIRY);
+        window.location.href = sentUrl;
     };
 
     return (
@@ -87,7 +102,7 @@ function SignUpForm({ upcoming, formRef }) {
                     value={name}
                     aria-invalid={missing}
                     aria-describedby={missing ? 'inc-name-error' : undefined}
-                    onChange={(e) => { setName(e.target.value); setMissing(false); }}
+                    onChange={(e) => { start(); setName(e.target.value); setMissing(false); }}
                 />
                 {missing && <p className="inc-error" id="inc-name-error" role="alert">Scrie-ți prenumele, ca să știm pe cine așteptăm.</p>}
             </div>
@@ -96,7 +111,7 @@ function SignUpForm({ upcoming, formRef }) {
                 <div className="inc-options">
                     {COMPANY.map((option) => (
                         <label key={option.label}>
-                            <input type="radio" name="company" checked={company === option} onChange={() => setCompany(option)} />
+                            <input type="radio" name="company" checked={company === option} onChange={() => { start(); setCompany(option); }} />
                             <span>{option.label}</span>
                         </label>
                     ))}
@@ -105,7 +120,7 @@ function SignUpForm({ upcoming, formRef }) {
             <button type="submit" className="inc-button">Rezervă ora gratuită</button>
             <p className="inc-hint" role="status">
                 {sentUrl
-                    ? <>Mesajul e scris, apasă „trimite” în WhatsApp. <a href={sentUrl} target="_blank" rel="noopener noreferrer">Nu s-a deschis?</a></>
+                    ? <>Mesajul e scris, apasă „trimite” în WhatsApp. <button type="button" className="inc-retry" onClick={reopen}>Nu s-a deschis?</button></>
                     : 'Se deschide WhatsApp, cu mesajul gata scris.'}
             </p>
         </form>
@@ -126,7 +141,7 @@ function BeginnersPage() {
 
     return (
         <main className="inc">
-            <header className="inc-top inc-wrap">
+            <header className="inc-top inc-wrap" data-area="menu">
                 <a href="/" className="inc-brand">
                     <img src="/incepatori/logo.webp" width="52" height="52" alt="" />
                     <span>Dance Xplosion Academy</span>
@@ -135,7 +150,7 @@ function BeginnersPage() {
             </header>
 
             <section className="inc-hero inc-wrap">
-                <div className="inc-pitch">
+                <div className="inc-pitch" data-area="hero">
                     <h1>Învață salsa și bachata de la zero</h1>
                     <p className="inc-lead">
                         {upcoming ? 'Grupă nouă de începători în Sibiu, din 12\u00a0ianuarie.' : 'Grupă de începători în Sibiu.'} Prima oră e gratuită și nu ai nevoie de partener.
@@ -148,7 +163,7 @@ function BeginnersPage() {
                 <SignUpForm upcoming={upcoming} formRef={form} />
             </section>
 
-            <section className="inc-facts" aria-label="Detalii despre curs">
+            <section className="inc-facts" data-section="when_where_price" data-area="when_where_price" aria-label="Detalii despre curs">
                 <ul className="inc-wrap">
                     <li><Icon name="calendar" /><div><h2>Marți și joi, la 19:00</h2><p>{upcoming ? 'Prima oră e marți, 12 ianuarie' : 'Două ore pe săptămână'}</p></div></li>
                     <li><Icon name="pin" /><div><h2>Bulevardul Victoriei 42</h2><p>Etajul 3, Sibiu. <a href={MAPS_URL} target="_blank" rel="noopener noreferrer">Vezi pe hartă</a></p></div></li>
@@ -156,7 +171,7 @@ function BeginnersPage() {
                 </ul>
             </section>
 
-            <section className="inc-section inc-wrap">
+            <section className="inc-section inc-wrap" data-section="first_class">
                 <h2>Cum decurge prima oră</h2>
                 <ol className="inc-steps">
                     <li>
@@ -177,7 +192,7 @@ function BeginnersPage() {
                 </ol>
             </section>
 
-            <section className="inc-reviews inc-wrap">
+            <section className="inc-reviews inc-wrap" data-section="reviews" data-area="reviews">
                 <h2>Ce spun cursanții</h2>
                 {reviews.map(({ about, text, name }) => (
                     <figure key={name}>
@@ -188,7 +203,7 @@ function BeginnersPage() {
                 ))}
             </section>
 
-            <section className="inc-party">
+            <section className="inc-party" data-section="parties" data-area="parties">
                 <div className="inc-wrap">
                     <div className="inc-party-text">
                         <h2>La petreceri folosești tot ce ai învățat</h2>
@@ -199,7 +214,7 @@ function BeginnersPage() {
                 </div>
             </section>
 
-            <section className="inc-section inc-wrap inc-questions">
+            <section className="inc-section inc-wrap inc-questions" data-section="questions">
                 <h2>Întrebări frecvente</h2>
                 <div>
                     {questions.map(({ q, a }) => (
@@ -211,7 +226,7 @@ function BeginnersPage() {
                 </div>
             </section>
 
-            <section className="inc-close">
+            <section className="inc-close" data-section="final_cta" data-area="final_cta">
                 <div className="inc-wrap">
                     <h2>{upcoming ? 'Ne vedem marți, 12\u00a0ianuarie?' : 'Ne vedem la curs?'}</h2>
                     <p>Prima oră e gratuită. Dacă ai întrebări, sună-ne la <a href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a>.</p>
@@ -219,7 +234,7 @@ function BeginnersPage() {
                 </div>
             </section>
 
-            <div className="inc-bar" data-show={!formInView} inert={formInView}>
+            <div className="inc-bar" data-area="sticky_bar" data-show={!formInView} inert={formInView}>
                 <a className="inc-button" href="#inscriere">Rezervă ora gratuită</a>
             </div>
         </main>

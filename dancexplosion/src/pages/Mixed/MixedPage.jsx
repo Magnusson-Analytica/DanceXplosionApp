@@ -4,9 +4,10 @@ import { newGroups, waitlistMessage } from '../../features/newGroups/newGroupsDa
 
 // The mixed course is for beginners, so every CTA joins the next Salsa & Bachata group
 const NEW_GROUP = newGroups[0];
-const joinNewGroup = (openInscriere) => openInscriere(waitlistMessage(NEW_GROUP), {
+const joinNewGroup = (openInscriere, cta_location) => openInscriere(waitlistMessage(NEW_GROUP), {
     title: `Lista de așteptare: ${NEW_GROUP.name}`,
     subtitle: `Grupa nouă începe ${NEW_GROUP.startsOn}. Scrie-ne și te anunțăm înainte de start.`,
+    enquiry: { enquiry_topic: 'salsa_bachata_beginners', cta_location },
 });
 
 const benefits = [
@@ -41,14 +42,14 @@ function MixedPage({ openInscriere }) {
                         Cursul ideal pentru începători care vor să prindă rapid gustul distracției latino.
                     </p>
                     <p className="mixed-pitch"><strong>Grupa nouă începe {NEW_GROUP.startsOn}.</strong></p>
-                    <button onClick={() => joinNewGroup(openInscriere)} className="cta-page-main-mixed">
+                    <button onClick={() => joinNewGroup(openInscriere, 'hero')} className="cta-page-main-mixed">
                         Intră pe lista de așteptare
                     </button>
                 </div>
             </section>
 
             {/* Benefits / Why Section */}
-            <section id="detalii" className="mixed-benefits-section">
+            <section id="detalii" data-section="benefits" className="mixed-benefits-section">
                 <h2 className="section-heading-mixed">De ce să alegi Cursul Mixt?</h2>
                 <div className="benefits-card-container">
                     {benefits.map((benefit, index) => (
@@ -68,7 +69,7 @@ function MixedPage({ openInscriere }) {
                     <p className="promo-description-mixed">
                         Alătură-te comunității Dance Xplosion și descoperă o nouă pasiune alături de oameni faini.
                     </p>
-                    <button className="cta-final-mixed" onClick={() => joinNewGroup(openInscriere)}>
+                    <button className="cta-final-mixed" onClick={() => joinNewGroup(openInscriere, 'final_cta')}>
                         Înscrie-te în grupa din 12 ianuarie
                     </button>
                 </div>

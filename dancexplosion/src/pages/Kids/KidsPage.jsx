@@ -51,7 +51,7 @@ function KidsPage({ openInscriere }) {
                             Înscrieri la DanceLand, {DANCELAND_DATES}
                         </button>
                     ) : (
-                        <button onClick={() => openInscriere(KIDS_MESSAGE)} className="cta-page-main-kids">
+                        <button onClick={() => openInscriere(KIDS_MESSAGE, { enquiry: { enquiry_topic: 'kids', cta_location: 'hero' } })} className="cta-page-main-kids">
                             Programează o oră de probă pentru copil
                         </button>
                     )}
@@ -59,7 +59,7 @@ function KidsPage({ openInscriere }) {
             </section>
 
             {/* Groups Section */}
-            <section id="grupe" className="kids-groups-section">
+            <section id="grupe" data-section="age_groups" className="kids-groups-section">
                 <h2 className="section-heading-kids">Grupe de Vârstă</h2>
                 <div className="groups-card-container">
                     {groups.map((group) => (
@@ -71,7 +71,9 @@ function KidsPage({ openInscriere }) {
                                 className="cta-group"
                                 onClick={danceLandOpen
                                     ? openDanceLandForm
-                                    : () => openInscriere(`Bună ziua! Doresc să programez o oră de probă gratuită pentru copilul meu, la grupa ${group.age}.`)}
+                                    : () => openInscriere(`Bună ziua! Doresc să programez o oră de probă gratuită pentru copilul meu, la grupa ${group.age}.`, {
+                                        enquiry: { enquiry_topic: 'kids', enquiry_detail: group.age, cta_location: 'age_group_card' },
+                                    })}
                             >
                                 {danceLandOpen ? `Înscrie la DanceLand (${group.age})` : `Programează proba (${group.age})`}
                             </button>
@@ -83,7 +85,7 @@ function KidsPage({ openInscriere }) {
             <DanceLand openInscriere={openInscriere} detailed />
 
             {/* Packages Section */}
-            <section className="kids-packages-section">
+            <section className="kids-packages-section" data-section="prices">
                 <h2 className="section-heading-kids">Pachete și Abonamente</h2>
                 <dl className="kids-packages-list">
                     {kidsPackages.map((pkg) => (
@@ -110,7 +112,7 @@ function KidsPage({ openInscriere }) {
                     {danceLandOpen ? (
                         <button className="cta-benefits" onClick={goToDanceLand}>Înscrie copilul la DanceLand</button>
                     ) : (
-                        <button className="cta-benefits" onClick={() => openInscriere(KIDS_MESSAGE)}>Programează o oră de probă pentru copil</button>
+                        <button className="cta-benefits" onClick={() => openInscriere(KIDS_MESSAGE, { enquiry: { enquiry_topic: 'kids', cta_location: 'final_cta' } })}>Programează o oră de probă pentru copil</button>
                     )}
                 </div>
             </section>
