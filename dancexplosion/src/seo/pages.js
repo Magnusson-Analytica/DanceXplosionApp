@@ -11,27 +11,27 @@ export const pages = [
     {
         path: "/",
         title: `Cursuri de dans în Sibiu: salsa, bachata, kizomba${suffix}`,
-        description: "Cursuri de salsa, bachata și kizomba în Sibiu. Grupe noi de începători din octombrie, fără partener, prima oră gratuită. Copii, dansul mirilor și lecții private.",
+        description: "Cursuri de salsa, bachata și kizomba în Sibiu. Grupe noi de începători din ianuarie, fără partener, prima oră gratuită. Copii, dansul mirilor și lecții private.",
     },
     {
         path: "/salsa",
         title: `Cursuri de salsa în Sibiu${suffix}`,
-        description: "Cursuri de salsa în Sibiu, de la primii pași la coregrafii complexe. Grupă nouă de începători Salsa & Bachata din octombrie. Nu ai nevoie de partener.",
+        description: "Cursuri de salsa în Sibiu, de la primii pași la coregrafii complexe. Grupă nouă de începători Salsa & Bachata din 12 ianuarie. Nu ai nevoie de partener.",
     },
     {
         path: "/bachata",
         title: `Cursuri de bachata în Sibiu${suffix}`,
-        description: "Cursuri de bachata în Sibiu: conexiune, fluiditate și senzualitate. Grupă nouă de începători Salsa & Bachata din octombrie. Nu ai nevoie de partener.",
+        description: "Cursuri de bachata în Sibiu: conexiune, fluiditate și senzualitate. Grupă nouă de începători Salsa & Bachata din 12 ianuarie. Nu ai nevoie de partener.",
     },
     {
         path: "/kizomba",
         title: `Cursuri de kizomba în Sibiu${suffix}`,
-        description: "Cursuri de kizomba în Sibiu pentru începători și avansați. Următoarea grupă de începători pornește în octombrie. Nu ai nevoie de partener.",
+        description: "Cursuri de kizomba în Sibiu pentru începători și avansați. Următoarea grupă de începători pornește în ianuarie. Nu ai nevoie de partener.",
     },
     {
         path: "/curs-mixt",
         title: `Curs mixt salsa și bachata în Sibiu${suffix}`,
-        description: "Nu te poți hotărî? Cursul mixt de salsa și bachata din Sibiu te învață ambele stiluri. Grupă nouă de începători din octombrie, fără partener.",
+        description: "Nu te poți hotărî? Cursul mixt de salsa și bachata din Sibiu te învață ambele stiluri. Grupă nouă de începători din 12 ianuarie, fără partener.",
     },
     {
         path: "/cursuri-private",
@@ -41,7 +41,7 @@ export const pages = [
     {
         path: "/copii",
         title: `Cursuri de dans pentru copii în Sibiu${suffix}`,
-        description: "Cursuri de dans pentru copii de 4-6, 7-9 și 10-15 ani în Sibiu. Înscrieri la DanceLand Open Weekend, 17-18 octombrie 2026.",
+        description: "Cursuri de dans pentru copii de 4-6, 7-9 și 10-15 ani în Sibiu. Scrie-ne pentru o oră de probă.",
     },
     {
         path: "/dansul-mirilor",

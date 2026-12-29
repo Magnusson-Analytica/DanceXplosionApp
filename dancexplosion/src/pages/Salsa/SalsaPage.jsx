@@ -10,7 +10,7 @@ const levels = [
 ];
 
 
-// Beginners join the waiting list for the October group; other levels ask about their level
+// Beginners join the waiting list for the next new group; other levels ask about their level
 const NEW_GROUP = newGroups[0];
 const joinNewGroup = (openInscriere) => openInscriere(waitlistMessage(NEW_GROUP), {
     title: `Lista de așteptare: ${NEW_GROUP.name}`,
@@ -26,7 +26,7 @@ function SalsaPage({ openInscriere }) {
             <section className="salsa-hero-section">
                 <div className="hero-content-salsa">
                     <h1 className="salsa-title">Salsa <span className="accent-text">Ritmul Latin de care te vei îndrăgosti.</span></h1>
-                    <button onClick={() => joinNewGroup(openInscriere)} className="cta-page-main" style={{ border: 'none', cursor: 'pointer' }}>Înscrie-te în grupa din octombrie</button>
+                    <button onClick={() => joinNewGroup(openInscriere)} className="cta-page-main" style={{ border: 'none', cursor: 'pointer' }}>Înscrie-te în grupa din 12 ianuarie</button>
                 </div>
             </section>
 
@@ -37,7 +37,7 @@ function SalsaPage({ openInscriere }) {
                             <span className="level-number">{index + 1}</span>
                             <h3>{level.name}</h3>
                             <p>{level.description}</p>
-                            <button className="cta-level" onClick={() => askAboutLevel(openInscriere, level)}>{level.name === "Beginner" ? "Grupa nouă din octombrie" : `Detalii ${level.name}`}</button>
+                            <button className="cta-level" onClick={() => askAboutLevel(openInscriere, level)}>{level.name === "Beginner" ? "Grupa nouă din 12 ianuarie" : `Detalii ${level.name}`}</button>
                         </div>
                     ))}
                 </div>

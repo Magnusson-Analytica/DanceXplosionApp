@@ -2,7 +2,7 @@ import React from 'react';
 import './MixedPage.css';
 import { newGroups, waitlistMessage } from '../../features/newGroups/newGroupsData';
 
-// The mixed course is for beginners, so every CTA joins the October Salsa & Bachata group
+// The mixed course is for beginners, so every CTA joins the next Salsa & Bachata group
 const NEW_GROUP = newGroups[0];
 const joinNewGroup = (openInscriere) => openInscriere(waitlistMessage(NEW_GROUP), {
     title: `Lista de așteptare: ${NEW_GROUP.name}`,
@@ -69,7 +69,7 @@ function MixedPage({ openInscriere }) {
                         Alătură-te comunității Dance Xplosion și descoperă o nouă pasiune alături de oameni faini.
                     </p>
                     <button className="cta-final-mixed" onClick={() => joinNewGroup(openInscriere)}>
-                        Înscrie-te în grupa din octombrie
+                        Înscrie-te în grupa din 12 ianuarie
                     </button>
                 </div>
             </section>

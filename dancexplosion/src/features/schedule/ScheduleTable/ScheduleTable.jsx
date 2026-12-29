@@ -86,14 +86,14 @@ const BEGINNER_LEVEL = "Începători";
 const KIDS_LEVEL = "Copii";
 
 // Every slot starts a conversation (WhatsApp on phones, a choice dialog on desktop):
-// beginner groups are already running, so beginners join the waiting list for the October group;
+// beginner groups are already running, so beginners join the waiting list for the next new group;
 // kids sign up through DanceLand while it's upcoming; everyone else asks about that class
 const getSlotRequest = (item, day, hall) => {
     if (item.level === BEGINNER_LEVEL) {
         const group = groupForStyle(item.name);
         return [waitlistMessage(group), {
             title: `Grupa ${item.name} a început deja`,
-            subtitle: `Intră pe lista de așteptare pentru grupa nouă de ${group.name}, care începe în ${group.start}.`,
+            subtitle: `Intră pe lista de așteptare pentru grupa nouă de ${group.name}, care începe ${group.startsOn}.`,
         }];
     }
     if (item.level === KIDS_LEVEL && isDanceLandUpcoming()) {

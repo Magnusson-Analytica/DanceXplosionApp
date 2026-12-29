@@ -10,7 +10,7 @@ const levels = [
 ];
 
 
-// Beginners join the waiting list for the October group; other levels ask about their level
+// Beginners join the waiting list for the next new group; other levels ask about their level
 const NEW_GROUP = newGroups[1];
 const joinNewGroup = (openInscriere) => openInscriere(waitlistMessage(NEW_GROUP), {
     title: `Lista de așteptare: ${NEW_GROUP.name}`,
@@ -33,7 +33,7 @@ function KizombaPage({ openInscriere }) {
                         Lasă-te purtat de ritmurile senzuale ale Kizomba. Perfecționează-ți tehnica de lead/follow și descoperă plăcerea mișcării în armonie.
                     </p>
                     <button onClick={() => joinNewGroup(openInscriere)} className="cta-page-main" style={{ border: 'none', cursor: 'pointer' }}>
-                        Înscrie-te în grupa din octombrie
+                        Înscrie-te în grupa din ianuarie
                     </button>
                 </div>
             </section>
@@ -48,7 +48,7 @@ function KizombaPage({ openInscriere }) {
                             <h3>{level.name}</h3>
                             <p>{level.description}</p>
                             <button className="cta-level" onClick={() => askAboutLevel(openInscriere, level)}>
-                                {level.name === "Beginner" ? "Grupa nouă din octombrie" : `Detalii ${level.name}`}
+                                {level.name === "Beginner" ? "Grupa nouă din ianuarie" : `Detalii ${level.name}`}
                             </button>
                         </div>
                     ))}
@@ -62,7 +62,7 @@ function KizombaPage({ openInscriere }) {
                     <p className="mixt-description">
                         Dacă ești nou, începe cu cursul nostru Mixt pentru a prinde rapid baza muzicii latine!
                     </p>
-                    <button className="cta-mixt" onClick={() => openInscriere(waitlistMessage(newGroups[0]))}>Salsa & Bachata din octombrie</button>
+                    <button className="cta-mixt" onClick={() => openInscriere(waitlistMessage(newGroups[0]))}>Salsa & Bachata din 12 ianuarie</button>
                 </div>
             </section>
         </div>

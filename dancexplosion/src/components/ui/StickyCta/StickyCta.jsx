@@ -29,7 +29,7 @@ function StickyCta({ isKidsPage = false }) {
             >
                 {showDanceLand
                     ? 'Înscrie copilul la DanceLand'
-                    : 'Grupe noi în octombrie · Înscrie-te'}
+                    : 'Grupe noi în ianuarie · Înscrie-te'}
             </button>
         </div>
     );

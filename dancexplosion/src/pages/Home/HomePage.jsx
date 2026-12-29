@@ -136,7 +136,7 @@ function HomePage({ openInscriere }) {
           </h1>
           <p className="hero-pitch">ACADEMIA TA DE DANS DIN SIBIU.</p>
           <div className="hero-cta-group">
-            <a href="/#grupe-noi" className="cta-primary-dark button-as-link">ÎNCEPE ÎN OCTOMBRIE</a>
+            <a href="/#grupe-noi" className="cta-primary-dark button-as-link">ÎNCEPE ÎN IANUARIE</a>
             <a href="/#orarul-tau" className="cta-secondary-accent button-as-link">VEZI ORARUL</a>
           </div>
         </div>
