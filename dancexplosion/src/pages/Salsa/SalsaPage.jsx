@@ -14,7 +14,7 @@ const levels = [
 const NEW_GROUP = newGroups[0];
 const joinNewGroup = (openInscriere) => openInscriere(waitlistMessage(NEW_GROUP), {
     title: `Lista de așteptare: ${NEW_GROUP.name}`,
-    subtitle: `Grupa nouă începe în ${NEW_GROUP.start}. Scrie-ne și te anunțăm înainte de start.`,
+    subtitle: `Grupa nouă începe ${NEW_GROUP.startsOn}. Scrie-ne și te anunțăm înainte de start.`,
 });
 const askAboutLevel = (openInscriere, level) => level.name === "Beginner"
     ? joinNewGroup(openInscriere)
