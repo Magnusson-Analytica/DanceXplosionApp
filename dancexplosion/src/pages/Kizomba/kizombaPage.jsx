@@ -12,13 +12,16 @@ const levels = [
 
 // Beginners join the waiting list for the next new group; other levels ask about their level
 const NEW_GROUP = newGroups[1];
-const joinNewGroup = (openInscriere) => openInscriere(waitlistMessage(NEW_GROUP), {
+const joinNewGroup = (openInscriere, cta_location) => openInscriere(waitlistMessage(NEW_GROUP), {
     title: `Lista de așteptare: ${NEW_GROUP.name}`,
     subtitle: `Grupa nouă începe ${NEW_GROUP.startsOn}. Scrie-ne și te anunțăm înainte de start.`,
+    enquiry: { enquiry_topic: 'kizomba_beginners', cta_location },
 });
 const askAboutLevel = (openInscriere, level) => level.name === "Beginner"
-    ? joinNewGroup(openInscriere)
-    : openInscriere(`Bună ziua! Aș dori detalii despre grupa de Kizomba ${level.name}.`);
+    ? joinNewGroup(openInscriere, 'level_card')
+    : openInscriere(`Bună ziua! Aș dori detalii despre grupa de Kizomba ${level.name}.`, {
+        enquiry: { enquiry_topic: 'kizomba', enquiry_detail: level.name, cta_location: 'level_card' },
+    });
 
 function KizombaPage({ openInscriere }) {
     return (
@@ -32,14 +35,14 @@ function KizombaPage({ openInscriere }) {
                     <p className="kizomba-pitch">
                         Lasă-te purtat de ritmurile senzuale ale Kizomba. Perfecționează-ți tehnica de lead/follow și descoperă plăcerea mișcării în armonie.
                     </p>
-                    <button onClick={() => joinNewGroup(openInscriere)} className="cta-page-main" style={{ border: 'none', cursor: 'pointer' }}>
+                    <button onClick={() => joinNewGroup(openInscriere, 'hero')} className="cta-page-main" style={{ border: 'none', cursor: 'pointer' }}>
                         Înscrie-te în grupa din ianuarie
                     </button>
                 </div>
             </section>
 
             {}
-            <section id="levels" className="kizomba-levels-section">
+            <section id="levels" data-section="levels" className="kizomba-levels-section">
                 <h2 className="section-heading-kizomba">Alege-ți Nivelul de Progres</h2>
                 <div className="levels-card-container">
                     {levels.map((level, index) => (
@@ -62,7 +65,7 @@ function KizombaPage({ openInscriere }) {
                     <p className="mixt-description">
                         Dacă ești nou, începe cu cursul nostru Mixt pentru a prinde rapid baza muzicii latine!
                     </p>
-                    <button className="cta-mixt" onClick={() => openInscriere(waitlistMessage(newGroups[0]))}>Salsa & Bachata din 12 ianuarie</button>
+                    <button className="cta-mixt" onClick={() => openInscriere(waitlistMessage(newGroups[0]), { enquiry: { enquiry_topic: 'salsa_bachata_beginners', cta_location: 'mixed_course_banner' } })}>Salsa & Bachata din 12 ianuarie</button>
                 </div>
             </section>
         </div>

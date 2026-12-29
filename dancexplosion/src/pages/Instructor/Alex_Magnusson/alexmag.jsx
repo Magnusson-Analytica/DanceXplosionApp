@@ -88,7 +88,7 @@ function AlexMagnusson({ openInscriere }) {
                         </div>
                     </div>
                     
-                    <button className="cta-contact-instructor" onClick={openInscriere}>Înscrie-te la Cursuri</button>
+                    <button className="cta-contact-instructor" onClick={() => openInscriere(undefined, { enquiry: { enquiry_topic: 'general', enquiry_detail: 'Alex Magnusson', cta_location: 'instructor_page' } })}>Înscrie-te la Cursuri</button>
                     <a href="/" className="back-link">← Înapoi la Pagină Principală</a>
                 </div>
             </div>

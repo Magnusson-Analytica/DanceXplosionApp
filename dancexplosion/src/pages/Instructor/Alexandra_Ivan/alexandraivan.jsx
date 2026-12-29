@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import './alexandraivan.css';
 import instructorPhoto from '../../../assets/images/alexandra_ivan.jpeg';
 
-function AlexandraIvan() {
+function AlexandraIvan({ openInscriere }) {
     const [isExpanded, setIsExpanded] = useState(false);
 
     const instructor = {
@@ -95,7 +95,7 @@ function AlexandraIvan() {
                         </div>
                     </div>
                     
-                    <button className="cta-contact-instructor">Înscrie-te la Cursuri</button>
+                    <button className="cta-contact-instructor" onClick={() => openInscriere(undefined, { enquiry: { enquiry_topic: 'general', enquiry_detail: 'Alexandra Ivan', cta_location: 'instructor_page' } })}>Înscrie-te la Cursuri</button>
                     <a href="/" className="back-link">← Înapoi la Pagină Principală</a>
                 </div>
             </div>

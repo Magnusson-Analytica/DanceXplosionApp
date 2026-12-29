@@ -1,5 +1,6 @@
 import React from 'react';
 import './Footer.css';
+import { COOKIE_SETTINGS_EVENT } from '../ui/CookieConsent/cookieSettings';
 
 function Footer() {
     // Adresa exactă pentru Google Maps
@@ -7,7 +8,7 @@ function Footer() {
     const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addressQuery)}`;
 
     return (
-        <footer className="site-footer">
+        <footer className="site-footer" data-area="footer">
             <div className="footer-content">
                 
                 {/* Secțiunea Brand / Logo (Opțional) */}
@@ -53,6 +54,7 @@ function Footer() {
 
             <div className="footer-bottom">
                 <p>&copy; {new Date().getFullYear()} Dance Xplosion Academy. Toate drepturile rezervate.</p>
+                <button type="button" className="footer-cookies" onClick={() => window.dispatchEvent(new Event(COOKIE_SETTINGS_EVENT))}>Setări cookie-uri</button>
             </div>
         </footer>
     );

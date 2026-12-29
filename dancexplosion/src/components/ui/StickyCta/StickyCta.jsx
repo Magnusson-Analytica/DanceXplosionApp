@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import './StickyCta.css';
 import { isDanceLandUpcoming } from '../../../features/danceland/danceLandData';
 import { navigate } from '../../../router';
+import { track } from '../../../services/analytics';
 
 // Mobile-only bar that appears once the visitor scrolls past the hero. It points to the new
 // beginner groups, or on the kids page to DanceLand while sign-ups are open.
@@ -18,7 +19,7 @@ function StickyCta({ isKidsPage = false }) {
     const showDanceLand = isKidsPage && isDanceLandUpcoming();
     const handleClick = showDanceLand
         ? () => document.getElementById('danceland')?.scrollIntoView({ behavior: 'smooth' })
-        : () => navigate('/#grupe-noi');
+        : () => { track('Sign Up Link Clicked', { cta_location: 'sticky_bar' }); navigate('/#grupe-noi'); };
 
     return (
         <div className={`sticky-cta ${isVisible ? 'visible' : ''}`} aria-hidden={!isVisible}>

@@ -40,7 +40,7 @@ function Navbar({ isHome }) {
   const headerClass = isScrolled ? 'main-nav scrolled' : 'main-nav';
 
   return (
-    <header className={headerClass}>
+    <header data-area="menu" className={headerClass}>
       <div className="nav-content">
         
         <a href="/" className="navbar-brand">

@@ -66,7 +66,7 @@ function DanceLand({ openInscriere, detailed = false }) {
                     {detailed ? (
                         <button
                             className="danceland-link danceland-link-button"
-                            onClick={() => openInscriere("Bună ziua! Am o întrebare despre DanceLand Open Weekend (17-18 octombrie).")}
+                            onClick={() => openInscriere("Bună ziua! Am o întrebare despre DanceLand Open Weekend (17-18 octombrie).", { enquiry: { enquiry_topic: 'kids_open_weekend', cta_location: 'danceland' } })}
                         >
                             Ai întrebări? Scrie-ne pe WhatsApp →
                         </button>

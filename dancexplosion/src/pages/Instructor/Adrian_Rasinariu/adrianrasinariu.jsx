@@ -89,7 +89,7 @@ function AdrianRasinariu({ openInscriere }) {
                         </div>
                     </div>
                     
-                    <button className="cta-contact-instructor" onClick={openInscriere}>
+                    <button className="cta-contact-instructor" onClick={() => openInscriere(undefined, { enquiry: { enquiry_topic: 'general', enquiry_detail: 'Adrian Rasinariu', cta_location: 'instructor_page' } })}>
                         Înscrie-te la Cursurile lui Adrian
                     </button>
                     <a href="/" className="back-link">← Înapoi la Pagină Principală</a>

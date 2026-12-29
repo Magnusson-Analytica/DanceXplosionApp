@@ -4,7 +4,7 @@ import { newGroups, waitlistMessage } from './newGroupsData';
 
 function NewGroups({ openInscriere }) {
     return (
-        <section className="new-groups-section" id="grupe-noi">
+        <section className="new-groups-section" id="grupe-noi" data-section="new_groups">
             <h2 className="section-heading-dark">Grupe noi pentru începători</h2>
             <p className="new-groups-intro">
                 În ianuarie pornim grupe noi de începători la salsa și bachata și la kizomba.
@@ -28,6 +28,10 @@ function NewGroups({ openInscriere }) {
                             onClick={() => openInscriere(waitlistMessage(group), {
                                 title: `Lista de așteptare: ${group.name}`,
                                 subtitle: `Scrie-ne și te anunțăm înainte să înceapă grupa din ${group.start}.`,
+                                enquiry: {
+                                    enquiry_topic: group.id === 'kizomba' ? 'kizomba_beginners' : 'salsa_bachata_beginners',
+                                    cta_location: 'new_groups',
+                                },
                             })}
                         >
                             Intră pe lista de așteptare

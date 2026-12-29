@@ -21,6 +21,7 @@ import AdrianRasinariu from "./pages/Instructor/Adrian_Rasinariu/adrianrasinariu
 import NotFoundPage from './pages/NotFound/NotFoundPage.jsx';
 import { useLocation, handleLinkClick, applyHead } from './router';
 import ContactDialog from './components/ui/ContactDialog/ContactDialog.jsx';
+import { trackEnquiryStarted, trackContactOpened, watchSections } from './services/analytics';
 import { DEFAULT_MESSAGE, whatsappUrl, isMobileDevice } from './contact';
 
 import CookieConsent from './components/ui/CookieConsent/CookieConsent.jsx'; 
@@ -70,6 +71,9 @@ function App() {
     });
   }, [path, hash]);
 
+  // Which sections people actually reach, counted afresh on every page
+  useEffect(() => watchSections(), [path]);
+
   useEffect(() => {
     const setSmartFavicon = (src) => {
       const img = new Image();
@@ -103,12 +107,16 @@ function App() {
 
   // Every WhatsApp CTA goes through here. The message pre-fills the chat with what the visitor
   // clicked; on desktop a dialog also offers a phone call and optional extra route (dialog.extra).
+  // dialog.enquiry says which course and which button, for our statistics.
   const openInscriere = (customMessage, dialog = {}) => {
     const message = typeof customMessage === 'string' ? customMessage : DEFAULT_MESSAGE;
+    const enquiry = { enquiry_topic: 'general', cta_location: 'page', ...dialog.enquiry };
+    trackEnquiryStarted(enquiry);
     if (isMobileDevice()) {
+      trackContactOpened('whatsapp', enquiry);
       window.open(whatsappUrl(message), '_blank');
     } else {
-      setContactRequest({ message, ...dialog });
+      setContactRequest({ message, ...dialog, enquiry });
     }
   };
 

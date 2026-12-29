@@ -135,14 +135,14 @@ function HomePage({ openInscriere }) {
             <span className="title-word accent-color-text delay-3">TA.</span>
           </h1>
           <p className="hero-pitch">ACADEMIA TA DE DANS DIN SIBIU.</p>
-          <div className="hero-cta-group">
+          <div className="hero-cta-group" data-area="hero">
             <a href="/#grupe-noi" className="cta-primary-dark button-as-link">ÎNCEPE ÎN IANUARIE</a>
             <a href="/#orarul-tau" className="cta-secondary-accent button-as-link">VEZI ORARUL</a>
           </div>
         </div>
       </section>
 
-      <section className="circular-gallery-wrapper">
+      <section className="circular-gallery-wrapper" data-section="team">
         <h2 className="section-heading-dark">Faceți cunoștință cu echipa Dance Xplosion</h2>
         <div className="circular-gallery-container">
           <InfiniteMovingTeamCarousel />
@@ -161,7 +161,7 @@ function HomePage({ openInscriere }) {
 
       <PricingFaq />
 
-      <section className="lxf-promo-section" id="lxf">
+      <section className="lxf-promo-section" id="lxf" data-section="lxf">
         <div className="lxf-content-dark">
           <h2 className="lxf-title">LXF 2027</h2>
           <p className="lxf-description">Cel mai mare festival de dans din Transilvania. Pregătește-te pentru spectacol!</p>

@@ -32,14 +32,14 @@ function WeddingDancePage({ openInscriere }) {
                         Scăpați de emoții și bucurați-vă de cel mai frumos moment al serii. 
                         Oferim lecții private, coregrafii personalizate și o atmosferă relaxată.
                     </p>
-                    <button onClick={() => openInscriere(WEDDING_MESSAGE)} className="cta-page-main-wedding">
+                    <button onClick={() => openInscriere(WEDDING_MESSAGE, { enquiry: { enquiry_topic: 'wedding', cta_location: 'hero' } })} className="cta-page-main-wedding">
                         Cere oferta pentru dansul mirilor
                     </button>
                 </div>
             </section>
 
             {/* Packages Section */}
-            <section id="pachete" className="wedding-levels-section">
+            <section id="pachete" data-section="packages" className="wedding-levels-section">
                 <h2 className="section-heading-wedding">Pachetele Noastre</h2>
                 <div className="levels-card-container-wedding">
                     {packages.map((pkg, index) => (
@@ -49,7 +49,9 @@ function WeddingDancePage({ openInscriere }) {
                             <p>{pkg.description}</p>
                             <button
                                 className="cta-level-wedding"
-                                onClick={() => openInscriere(`Bună ziua! Aș dori oferta pentru dansul mirilor, ${pkg.name}.`)}
+                                onClick={() => openInscriere(`Bună ziua! Aș dori oferta pentru dansul mirilor, ${pkg.name}.`, {
+                                    enquiry: { enquiry_topic: 'wedding', enquiry_detail: pkg.name, cta_location: 'package_card' },
+                                })}
                             >
                                 Vreau detalii
                             </button>
@@ -66,7 +68,7 @@ function WeddingDancePage({ openInscriere }) {
                         Beneficiați de sala noastră exclusiv pentru voi și instructor dedicat. 
                         Program flexibil în funcție de timpul vostru liber (dimineața, seara sau în weekend).
                     </p>
-                    <button className="cta-mixt-wedding" onClick={() => openInscriere(WEDDING_MESSAGE)}>Cere oferta pentru dansul mirilor</button>
+                    <button className="cta-mixt-wedding" onClick={() => openInscriere(WEDDING_MESSAGE, { enquiry: { enquiry_topic: 'wedding', cta_location: 'final_cta' } })}>Cere oferta pentru dansul mirilor</button>
                 </div>
             </section>
         </div>
