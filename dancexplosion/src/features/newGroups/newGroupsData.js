@@ -4,7 +4,7 @@
 // `start` reads after "din", `startsOn` after "începe"
 
 export const newGroups = [
-    { id: "salsa-bachata", style: "Salsa & Bachata", name: "Salsa & Bachata Începători", start: "12 ianuarie 2027", startsOn: "pe 12 ianuarie 2027" },
+    { id: "salsa-bachata", style: "Salsa & Bachata", name: "Salsa & Bachata Începători", start: "12 ianuarie 2027", startsOn: "pe 12 ianuarie 2027", startsAt: "2027-01-12T19:00:00+02:00" },
     { id: "kizomba", style: "Kizomba", name: "Kizomba Începători", start: "ianuarie 2027", startsOn: "în ianuarie 2027" },
 ];
 
