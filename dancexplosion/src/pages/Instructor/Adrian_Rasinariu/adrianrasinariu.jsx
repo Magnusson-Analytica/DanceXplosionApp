@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import './adrianrasinariu.css';
-import instructorPhoto from '../../../assets/images/adrian_rasinariu.jpeg';
+import instructorPhoto from '../../../assets/images/adrian_rasinariu.webp';
 
 function AdrianRasinariu({ openInscriere }) {
     const [isExpanded, setIsExpanded] = useState(false);

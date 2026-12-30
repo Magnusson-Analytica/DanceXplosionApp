@@ -1,9 +1,12 @@
 :root {
     --c-primary: #1A1A1A;
-    --c-secondary: #FF7033;
+    --c-secondary: #C4431A;      /* buttons, and accents on light backgrounds */
+    --c-secondary-bright: #FF7033; /* the same accent on dark backgrounds */
+    --c-secondary-dark: #A33512;   /* the same buttons while hovered */
     --c-background: #F8F8F8;
-    --c-accent: #D4AF37;
-    --c-text-primary: #767676;
+    --c-accent: #D4AF37;         /* gold, for dark backgrounds */
+    --c-accent-deep: #7D6210;    /* gold text on light backgrounds */
+    --c-text-primary: #5F5F5F;
     --c-white: #FFFFFF;
     
     --transition-smooth: all 0.7s cubic-bezier(0.23, 1, 0.32, 1);
@@ -29,3 +32,9 @@ a {
   text-decoration: none;
 }
 
+
+/* Buttons that are links look the same as the others */
+a[class*="cta-"] {
+  display: inline-block;
+  text-align: center;
+}

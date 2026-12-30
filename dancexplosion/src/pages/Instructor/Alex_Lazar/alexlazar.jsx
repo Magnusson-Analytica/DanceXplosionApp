@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import './alexlazar.css';
-import malePhoto from '../../../assets/images/alex_lazar.jpg';
+import malePhoto from '../../../assets/images/alex_lazar.webp';
 
 function AlexLazar({ openInscriere }) {
     const [isExpanded, setIsExpanded] = useState(false);

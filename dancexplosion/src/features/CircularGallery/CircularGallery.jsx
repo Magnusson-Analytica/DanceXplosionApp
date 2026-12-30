@@ -3,11 +3,11 @@ import './CircularGallery.css';
 import { navigate } from '../../router';
 
 // Using the correct relative paths to your uploaded images
-import nicoletaPhoto from '../../assets/images/nicoleta_cristina.png';
-import alexLazarPhoto from '../../assets/images/alex_lazar.jpg';
-import alexMagPhoto from '../../assets/images/alex_magnusson.JPG';
-import alexandraPhoto from '../../assets/images/alexandra_ivan.jpeg';
-import adrianPhoto from '../../assets/images/adrian_rasinariu.jpeg';
+import nicoletaPhoto from '../../assets/images/nicoleta_cristina.webp';
+import alexLazarPhoto from '../../assets/images/alex_lazar.webp';
+import alexMagPhoto from '../../assets/images/alex_magnusson.webp';
+import alexandraPhoto from '../../assets/images/alexandra_ivan.webp';
+import adrianPhoto from '../../assets/images/adrian_rasinariu.webp';
 
 const getRunningTransformOffset = (element) => {
     const style = window.getComputedStyle(element);

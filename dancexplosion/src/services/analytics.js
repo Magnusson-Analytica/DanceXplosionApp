@@ -128,7 +128,7 @@ const onLinkClick = (event) => {
         if (cta_location === 'contact_window') return;
         trackEnquiryStarted({ enquiry_topic: 'general', cta_location });
         trackContactOpened('phone', { enquiry_topic: 'general', cta_location });
-    } else if (href === '#inscriere' || href === '/#grupe-noi') {
+    } else if (href === '#inscriere' || href === '/#grupe-noi' || href === '/incepatori') {
         track('Sign Up Link Clicked', { cta_location });
     } else {
         const type = LINK_TYPES.find(([pattern]) => pattern.test(href));

@@ -212,7 +212,7 @@
     display: block;
     width: 100%;
     padding: 15px;
-    background: linear-gradient(90deg, var(--c-secondary), var(--c-accent));
+    background: var(--c-secondary);
     color: var(--c-white);
     border: none;
     border-radius: 50px;
@@ -220,11 +220,11 @@
     font-weight: 700;
     cursor: pointer;
     transition: var(--transition-smooth);
-    box-shadow: 0 10px 30px rgba(255, 112, 51, 0.4);
+    box-shadow: 0 10px 30px rgba(196, 67, 26, 0.4);
 }
 
 .cta-contact-instructor:hover {
-    box-shadow: 0 15px 40px rgba(255, 112, 51, 0.6);
+    box-shadow: 0 15px 40px rgba(196, 67, 26, 0.6);
     transform: translateY(-3px);
 }
 

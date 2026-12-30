@@ -3,10 +3,16 @@ import './StickyCta.css';
 import { isDanceLandUpcoming } from '../../../features/danceland/danceLandData';
 import { navigate } from '../../../router';
 import { track } from '../../../services/analytics';
+import { newGroups, FREE_CLASS_LABEL } from '../../../features/newGroups/newGroupsData';
+
+// These visitors came for something else, or for kizomba, so they see the list of new groups
+const OTHER_PAGES = ['/kizomba', '/copii', '/dansul-mirilor', '/cursuri-private'];
 
 // Mobile-only bar that appears once the visitor scrolls past the hero. It points to the new
-// beginner groups, or on the kids page to DanceLand while sign-ups are open.
-function StickyCta({ isKidsPage = false }) {
+// beginner group's page, or on the kids page to DanceLand while sign-ups are open.
+function StickyCta({ path }) {
+    const isKidsPage = path === '/copii';
+    const showList = OTHER_PAGES.includes(path);
     const [isVisible, setIsVisible] = useState(false);
 
     useEffect(() => {
@@ -19,7 +25,7 @@ function StickyCta({ isKidsPage = false }) {
     const showDanceLand = isKidsPage && isDanceLandUpcoming();
     const handleClick = showDanceLand
         ? () => document.getElementById('danceland')?.scrollIntoView({ behavior: 'smooth' })
-        : () => { track('Sign Up Link Clicked', { cta_location: 'sticky_bar' }); navigate('/#grupe-noi'); };
+        : () => { track('Sign Up Link Clicked', { cta_location: 'sticky_bar' }); navigate(showList ? '/#grupe-noi' : newGroups[0].page); };
 
     return (
         <div className={`sticky-cta ${isVisible ? 'visible' : ''}`} aria-hidden={!isVisible}>
@@ -30,7 +36,7 @@ function StickyCta({ isKidsPage = false }) {
             >
                 {showDanceLand
                     ? 'Înscrie copilul la DanceLand'
-                    : 'Grupe noi în ianuarie · Înscrie-te'}
+                    : showList ? 'Grupe noi în ianuarie · Înscrie-te' : FREE_CLASS_LABEL}
             </button>
         </div>
     );

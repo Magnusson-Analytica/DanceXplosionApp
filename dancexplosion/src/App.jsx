@@ -28,7 +28,7 @@ import CookieConsent from './components/ui/CookieConsent/CookieConsent.jsx';
 import StickyCta from './components/ui/StickyCta/StickyCta.jsx';
 import WorkInProgress from './components/ui/WorkInProgress/WorkInProgress.jsx';
 import './features/CircularGallery/CircularGallery.css'; 
-import DXPLogo from './assets/icons/DXPlogo.png'; 
+import DXPLogo from './assets/icons/DXPlogo.webp'; 
 
 // Real URLs for every page; the build step writes a matching HTML file for each (see src/seo/pages.js)
 const routes = {
@@ -137,8 +137,8 @@ function App() {
       <PageComponent openInscriere={openInscriere} />
 
       <Footer />
-      {!isLanding && <StickyCta isKidsPage={path === '/copii'} />}
-      <CookieConsent quiet={isLanding} />
+      {!isLanding && <StickyCta path={path} />}
+      <CookieConsent onTop={isLanding} />
     </div>
   );
 }
