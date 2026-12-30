@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import './Navbar.css';
 import DXPLogo from '../../assets/icons/DXPlogo.webp';
+import { APP_URL } from '../../contact';
 
 function Navbar({ isHome }) {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -86,8 +87,9 @@ function Navbar({ isHome }) {
           <a href="/#lxf" className="nav-link">LXF</a>
         </nav>
 
-        {/* RIGHT: Sign-up for the new beginner groups (Autentificare/Înregistrare hidden until accounts exist) */}
+        {/* RIGHT: the students' app, then sign-up for the new beginner groups */}
         <div className="navbar-actions desktop-only">
+          <a href={APP_URL} className="nav-link">CONTUL MEU</a>
           <a href="/#grupe-noi" className="cta-nav">
             ÎNSCRIE-TE
           </a>
@@ -116,6 +118,9 @@ function Navbar({ isHome }) {
             </a>
             <a href="tel:+40751327415" className="nav-link mobile-login">
                 SUNĂ: 0751 327 415
+            </a>
+            <a href={APP_URL} className="nav-link mobile-login">
+                CONTUL MEU
             </a>
           </div>
 

@@ -386,6 +386,14 @@
     .brand-text { display: none; }
 }
 
+/* Narrow desktop windows: keep every link and the sign-up button on screen */
+@media (max-width: 1010px) {
+    .nav-links-center { gap: 12px; }
+    .navbar-actions { gap: 10px; }
+    .nav-link { font-size: 0.8rem; letter-spacing: 0.02rem; }
+    .cta-nav { padding: 12px 18px; }
+}
+
 /* Trigger Mobile Layout */
 @media (max-width: 900px) {
     .main-nav { height: 80px; }

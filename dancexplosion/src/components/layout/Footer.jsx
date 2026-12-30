@@ -1,5 +1,6 @@
 import React from 'react';
 import './Footer.css';
+import { APP_URL } from '../../contact';
 import { COOKIE_SETTINGS_EVENT } from '../ui/CookieConsent/cookieSettings';
 
 function Footer() {
@@ -39,6 +40,14 @@ function Footer() {
                             Bulevardul Victoriei nr. 42, et. 3,<br />
                             Sibiu, România
                         </a>
+                    </div>
+                </div>
+
+                {/* Aplicația cursanților */}
+                <div className="footer-section social-section">
+                    <h3 className="footer-heading">Pentru cursanți</h3>
+                    <div className="social-links">
+                        <a href={APP_URL}>Contul meu</a>
                     </div>
                 </div>
 
