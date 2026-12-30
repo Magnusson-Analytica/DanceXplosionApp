@@ -17,7 +17,7 @@ All tracking lives in `src/services/analytics.js` and goes to the **Dance Xplosi
 | Sign Up Link Clicked | A button that leads to the sign-up section or form | `cta_location` |
 | Section Viewed | A section stayed mid-screen for one second, once per page visit | `section_name` |
 | Question Opened | A question in the FAQ was opened | `question_text` |
-| Outbound Link Clicked | Map, Instagram or Facebook link | `link_type`, `cta_location` |
+| Outbound Link Clicked | Map, Instagram, Facebook or students' app link | `link_type`, `cta_location` |
 | Form Error Shown | The beginners' form was sent without a name | `error_type`, `cta_location` |
 | WhatsApp Retry Clicked | "Nu s-a deschis?" was pressed, so WhatsApp probably failed to open | `enquiry_topic`, `cta_location` |
 

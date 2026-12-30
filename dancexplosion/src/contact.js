@@ -4,6 +4,9 @@ export const WHATSAPP_NUMBER = "40751327415";
 export const PHONE_TEL = "+40751327415";
 export const PHONE_DISPLAY = "0751 327 415";
 
+// The students' app: courses, payments and check-in
+export const APP_URL = "https://app.dancexplosionacademy.ro/";
+
 export const DEFAULT_MESSAGE = "Bună ziua! Aș dori mai multe informații despre cursurile Dance Xplosion Academy.";
 
 export const whatsappUrl = (message = DEFAULT_MESSAGE) =>

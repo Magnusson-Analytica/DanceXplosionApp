@@ -113,6 +113,7 @@ const locationOf = (element) => element.closest('[data-area]')?.dataset.area
     || 'page';
 
 const LINK_TYPES = [
+    [/app\.dancexplosionacademy\.ro/, 'app'],
     [/google\.[a-z.]+\/maps/, 'map'],
     [/instagram\.com/, 'instagram'],
     [/facebook\.com/, 'facebook'],
