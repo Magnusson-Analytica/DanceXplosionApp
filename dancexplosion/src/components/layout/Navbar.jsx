@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import './Navbar.css';
-import DXPLogo from '../../assets/icons/DXPlogo.png';
+import DXPLogo from '../../assets/icons/DXPlogo.webp';
 
 function Navbar({ isHome }) {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -67,7 +67,7 @@ function Navbar({ isHome }) {
               <div className="dropdown-divider"></div>
               <a href="/curs-mixt" className="mixt-link">Curs Mixt</a>
               {/* MOVED: Cursuri Private is now here inside the dropdown */}
-              <a href="/cursuri-private" style={{ color: '#D4AF37', fontWeight: 'bold' }}>Cursuri Private</a>
+              <a href="/cursuri-private" style={{ color: 'var(--c-accent-deep)', fontWeight: 'bold' }}>Cursuri Private</a>
             </div>
           </div>
 
@@ -128,7 +128,7 @@ function Navbar({ isHome }) {
             <a href="/curs-mixt" onClick={closeMobileMenu} className="sub-link highlight">Curs Mixt</a>
             
             {/* Mobile Link remains here as requested previously */}
-            <a href="/cursuri-private" onClick={closeMobileMenu} className="sub-link" style={{ color: '#D4AF37' }}>Cursuri Private</a>
+            <a href="/cursuri-private" onClick={closeMobileMenu} className="sub-link" style={{ color: 'var(--c-accent-deep)' }}>Cursuri Private</a>
             
             <div className="mobile-divider"></div>
             <a href="/copii" onClick={closeMobileMenu} className="special-link">PENTRU COPII</a>

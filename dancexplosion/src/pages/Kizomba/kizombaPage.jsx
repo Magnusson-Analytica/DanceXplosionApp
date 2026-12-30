@@ -1,6 +1,6 @@
 import React from 'react';
 import './kizombaPage.css';
-import { newGroups, waitlistMessage } from '../../features/newGroups/newGroupsData';
+import { newGroups, signUpMessage, FREE_CLASS_LABEL } from '../../features/newGroups/newGroupsData';
  
 
 const levels = [
@@ -10,11 +10,11 @@ const levels = [
 ];
 
 
-// Beginners join the waiting list for the next new group; other levels ask about their level
+// Beginners sign up for the next new group; other levels ask about their level
 const NEW_GROUP = newGroups[1];
-const joinNewGroup = (openInscriere, cta_location) => openInscriere(waitlistMessage(NEW_GROUP), {
-    title: `Lista de așteptare: ${NEW_GROUP.name}`,
-    subtitle: `Grupa nouă începe ${NEW_GROUP.startsOn}. Scrie-ne și te anunțăm înainte de start.`,
+const joinNewGroup = (openInscriere, cta_location) => openInscriere(signUpMessage(NEW_GROUP), {
+    title: `Înscriere: ${NEW_GROUP.name}`,
+    subtitle: `Grupa nouă începe ${NEW_GROUP.startsOn}. Scrie-ne și îți păstrăm un loc.`,
     enquiry: { enquiry_topic: 'kizomba_beginners', cta_location },
 });
 const askAboutLevel = (openInscriere, level) => level.name === "Beginner"
@@ -65,7 +65,7 @@ function KizombaPage({ openInscriere }) {
                     <p className="mixt-description">
                         Dacă ești nou, începe cu cursul nostru Mixt pentru a prinde rapid baza muzicii latine!
                     </p>
-                    <button className="cta-mixt" onClick={() => openInscriere(waitlistMessage(newGroups[0]), { enquiry: { enquiry_topic: 'salsa_bachata_beginners', cta_location: 'mixed_course_banner' } })}>Salsa & Bachata din 12 ianuarie</button>
+                    <a href={newGroups[0].page} data-area="mixed_course_banner" className="cta-mixt">{FREE_CLASS_LABEL}</a>
                 </div>
             </section>
         </div>

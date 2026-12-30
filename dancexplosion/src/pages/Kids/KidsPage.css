@@ -59,7 +59,7 @@
 
 .cta-page-main-kids {
     padding: 16px 45px;
-    background: linear-gradient(90deg, #FF7033, #FF9E66);
+    background: var(--c-secondary);
     color: #fff;
     border: none;
     border-radius: 50px;
@@ -67,12 +67,12 @@
     cursor: pointer;
     transition: all 0.3s ease;
     text-transform: uppercase;
-    box-shadow: 0 5px 20px rgba(255, 112, 51, 0.4);
+    box-shadow: 0 5px 20px rgba(196, 67, 26, 0.4);
 }
 
 .cta-page-main-kids:hover {
     transform: translateY(-3px);
-    box-shadow: 0 10px 30px rgba(255, 112, 51, 0.6);
+    box-shadow: 0 10px 30px rgba(196, 67, 26, 0.6);
 }
 
 /* --- Groups Cards --- */

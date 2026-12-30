@@ -22,7 +22,7 @@
     background: linear-gradient(90deg, var(--c-secondary), var(--c-accent));
     margin: 20px auto 0;
     border-radius: 3px;
-    box-shadow: 0 4px 15px rgba(255, 112, 51, 0.3);
+    box-shadow: 0 4px 15px rgba(196, 67, 26, 0.3);
 }
 
 .classes-card-container {

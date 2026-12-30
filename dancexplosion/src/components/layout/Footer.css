@@ -23,7 +23,7 @@
 
 /* Stiluri pentru Brand */
 .footer-logo {
-    color: var(--c-secondary);
+    color: var(--c-secondary-bright);
     font-size: 1.8rem;
     font-weight: 800;
     margin-bottom: 10px;
@@ -75,7 +75,7 @@
 }
 
 .footer-link:hover {
-    color: var(--c-secondary);
+    color: var(--c-secondary-bright);
 }
 
 .address-link {

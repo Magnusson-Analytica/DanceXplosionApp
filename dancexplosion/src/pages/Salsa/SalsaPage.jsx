@@ -1,6 +1,6 @@
 import React from 'react';
 import './SalsaPage.css';
-import { newGroups, waitlistMessage } from '../../features/newGroups/newGroupsData';
+import { newGroups, FREE_CLASS_LABEL } from '../../features/newGroups/newGroupsData';
 
 
 const levels = [
@@ -10,18 +10,11 @@ const levels = [
 ];
 
 
-// Beginners join the waiting list for the next new group; other levels ask about their level
+// Beginners sign up on the new group's page; other levels ask about their level
 const NEW_GROUP = newGroups[0];
-const joinNewGroup = (openInscriere, cta_location) => openInscriere(waitlistMessage(NEW_GROUP), {
-    title: `Lista de așteptare: ${NEW_GROUP.name}`,
-    subtitle: `Grupa nouă începe ${NEW_GROUP.startsOn}. Scrie-ne și te anunțăm înainte de start.`,
-    enquiry: { enquiry_topic: 'salsa_bachata_beginners', cta_location },
+const askAboutLevel = (openInscriere, level) => openInscriere(`Bună ziua! Aș dori detalii despre grupa de Salsa ${level.name}.`, {
+    enquiry: { enquiry_topic: 'salsa', enquiry_detail: level.name, cta_location: 'level_card' },
 });
-const askAboutLevel = (openInscriere, level) => level.name === "Beginner"
-    ? joinNewGroup(openInscriere, 'level_card')
-    : openInscriere(`Bună ziua! Aș dori detalii despre grupa de Salsa ${level.name}.`, {
-        enquiry: { enquiry_topic: 'salsa', enquiry_detail: level.name, cta_location: 'level_card' },
-    });
 
 function SalsaPage({ openInscriere }) {
     return (
@@ -29,7 +22,8 @@ function SalsaPage({ openInscriere }) {
             <section className="salsa-hero-section">
                 <div className="hero-content-salsa">
                     <h1 className="salsa-title">Salsa <span className="accent-text">Ritmul Latin de care te vei îndrăgosti.</span></h1>
-                    <button onClick={() => joinNewGroup(openInscriere, 'hero')} className="cta-page-main" style={{ border: 'none', cursor: 'pointer' }}>Înscrie-te în grupa din 12 ianuarie</button>
+                    <p className="salsa-start">Grupa nouă de începători pornește {NEW_GROUP.startsOn}.</p>
+                    <a href={NEW_GROUP.page} data-area="hero" className="cta-page-main">{FREE_CLASS_LABEL}</a>
                 </div>
             </section>
 
@@ -40,7 +34,9 @@ function SalsaPage({ openInscriere }) {
                             <span className="level-number">{index + 1}</span>
                             <h3>{level.name}</h3>
                             <p>{level.description}</p>
-                            <button className="cta-level" onClick={() => askAboutLevel(openInscriere, level)}>{level.name === "Beginner" ? "Grupa nouă din 12 ianuarie" : `Detalii ${level.name}`}</button>
+                            {level.name === "Beginner"
+                                ? <a href={NEW_GROUP.page} data-area="level_card" className="cta-level">{FREE_CLASS_LABEL}</a>
+                                : <button className="cta-level" onClick={() => askAboutLevel(openInscriere, level)}>{`Detalii ${level.name}`}</button>}
                         </div>
                     ))}
                 </div>

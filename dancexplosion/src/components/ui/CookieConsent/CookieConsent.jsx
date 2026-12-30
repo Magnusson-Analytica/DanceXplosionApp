@@ -3,9 +3,9 @@ import './CookieConsent.css';
 import { initAmplitude, stopAmplitude } from '../../../services/analytics';
 import { COOKIE_SETTINGS_EVENT } from './cookieSettings';
 
-// `quiet` (landing page): a small bar instead of a popup, placed where it never covers the sign-up form.
-// Nothing optional runs before a choice either way.
-function CookieConsent({ quiet = false }) {
+// A small bar that leaves the page usable, with refusing as easy as accepting. `onTop` (landing page):
+// on phones it sits at the top, so it never covers the sign-up button. Nothing optional runs before a choice.
+function CookieConsent({ onTop = false }) {
     const [isVisible, setIsVisible] = useState(false);
     const [showCustomize, setShowCustomize] = useState(false);
     
@@ -22,13 +22,12 @@ function CookieConsent({ quiet = false }) {
         const storedConsent = localStorage.getItem('cookieConsent');
         
         if (!storedConsent) {
-            // Delay appearance by 2 seconds as requested; the landing page's bar is smaller and comes sooner
             const timer = setTimeout(() => {
                 setIsVisible(true);
-            }, quiet ? 1000 : 2000);
+            }, 1000);
             return () => clearTimeout(timer);
         }
-    }, [quiet]);
+    }, []);
 
     // "Setări cookie-uri" in the footer: show the current choice and let people change it
     useEffect(() => {
@@ -87,9 +86,9 @@ function CookieConsent({ quiet = false }) {
 
     if (!isVisible) return null;
 
-    if (quiet && !showCustomize) {
+    if (!showCustomize) {
         return (
-            <div className="cookie-bar" role="region" aria-label="Cookie-uri">
+            <div className={`cookie-bar ${onTop ? 'on-top' : ''}`} role="region" aria-label="Cookie-uri">
                 <p>Folosim cookie-uri de analiză doar dacă ești de acord. <button onClick={() => setShowCustomize(true)}>Personalizează</button></p>
                 <div>
                     <button onClick={handleSavePreferences} className="cookie-btn btn-customize">Doar necesare</button>
@@ -102,31 +101,6 @@ function CookieConsent({ quiet = false }) {
     return (
         <div className="cookie-modal-overlay">
             <div className="cookie-modal-content">
-                {!showCustomize ? (
-                    // --- INITIAL VIEW ---
-                    <>
-                        <h2 className="cookie-title">Politica de Cookie-uri</h2>
-                        <p className="cookie-text">
-                            Folosim cookie-uri pentru a îmbunătăți experiența ta și pentru a analiza traficul.
-                            Poți accepta toate cookie-urile sau îți poți personaliza preferințele detaliate.
-                        </p>
-                        <div className="cookie-actions">
-                            <button 
-                                onClick={() => setShowCustomize(true)} 
-                                className="cookie-btn btn-customize"
-                            >
-                                Personalizează
-                            </button>
-                            <button 
-                                onClick={handleAcceptAll} 
-                                className="cookie-btn btn-accept"
-                            >
-                                Accept Toate
-                            </button>
-                        </div>
-                    </>
-                ) : (
-                    // --- CUSTOMIZE VIEW ---
                     <>
                         <h2 className="cookie-title">Preferințe Cookie-uri</h2>
                         <p className="cookie-subtitle">
@@ -212,7 +186,6 @@ function CookieConsent({ quiet = false }) {
                             </button>
                         </div>
                     </>
-                )}
             </div>
         </div>
     );

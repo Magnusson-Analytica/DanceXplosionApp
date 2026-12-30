@@ -73,7 +73,7 @@
 .form-group-login input:focus {
     border-color: var(--c-secondary);
     outline: none;
-    box-shadow: 0 0 5px rgba(255, 112, 51, 0.5);
+    box-shadow: 0 0 5px rgba(196, 67, 26, 0.5);
 }
 
 .cta-login-submit {
@@ -93,7 +93,7 @@
 .cta-login-submit:hover {
     background: linear-gradient(135deg, var(--c-secondary) 0%, #ff8c5a 100%);
     transform: translateY(-2px);
-    box-shadow: 0 10px 25px rgba(255, 112, 51, 0.5);
+    box-shadow: 0 10px 25px rgba(196, 67, 26, 0.5);
 }
 
 .forgot-password-link {

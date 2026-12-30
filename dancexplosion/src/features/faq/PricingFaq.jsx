@@ -41,8 +41,8 @@ const faqs = [
     },
     {
         q: "Trebuie să știu deja să dansez?",
-        a: "Nu. În ianuarie pornim grupe noi de începători la salsa și bachata și la kizomba, pentru oameni care n-au mai dansat. Intră pe lista de așteptare și te anunțăm înainte de start.",
-        link: { href: "/#grupe-noi", label: "Intră pe lista de așteptare" },
+        a: "Nu. În ianuarie pornim grupe noi de începători la salsa și bachata și la kizomba, pentru oameni care n-au mai dansat. Pornim toți de la primul pas.",
+        link: { href: "/#grupe-noi", label: "Vezi grupele noi" },
     },
     {
         q: "Cât costă?",
@@ -74,7 +74,7 @@ const faqs = [
     },
     {
         q: "Cum rezerv prima oră?",
-        a: "Dacă ești începător, intră pe lista de așteptare pentru grupele noi din ianuarie; prima oră e gratuită. Dacă dansezi deja, apasă pe ora care îți convine din orar și ne scrii pe WhatsApp. Poți să ne și suni la 0751 327 415.",
+        a: "Dacă ești începător, alege o grupă nouă din ianuarie și rezervă-ți locul; prima oră e gratuită. Dacă dansezi deja, apasă pe ora care îți convine din orar și ne scrii pe WhatsApp. Poți să ne și suni la 0751 327 415.",
     },
 ];
 

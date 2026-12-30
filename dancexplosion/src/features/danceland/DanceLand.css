@@ -28,7 +28,7 @@
 .danceland-dates {
     font-size: 1.5rem;
     font-weight: 800;
-    color: var(--c-secondary);
+    color: var(--c-secondary-bright);
     margin-bottom: 20px;
 }
 
@@ -144,7 +144,7 @@
 
 .danceland-cta:hover {
     transform: translateY(-3px);
-    box-shadow: 0 12px 30px rgba(255, 112, 51, 0.45);
+    box-shadow: 0 12px 30px rgba(196, 67, 26, 0.45);
 }
 
 .danceland-link {

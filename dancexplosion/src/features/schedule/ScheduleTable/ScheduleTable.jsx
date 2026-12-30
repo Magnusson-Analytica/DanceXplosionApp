@@ -1,7 +1,9 @@
 import React from 'react';
 import './ScheduleTable.css';
+import { navigate } from '../../../router';
+import { track } from '../../../services/analytics';
 import { isDanceLandUpcoming, DANCELAND_FORM_URL } from '../../danceland/danceLandData';
-import { groupForStyle, waitlistMessage } from '../../newGroups/newGroupsData';
+import { groupForStyle, signUpMessage } from '../../newGroups/newGroupsData';
 
 
 const scheduleData = [
@@ -86,14 +88,15 @@ const BEGINNER_LEVEL = "Începători";
 const KIDS_LEVEL = "Copii";
 
 // Every slot starts a conversation (WhatsApp on phones, a choice dialog on desktop):
-// beginner groups are already running, so beginners join the waiting list for the next new group;
+// beginner groups are already running, so beginners sign up for the next new group;
 // kids sign up through DanceLand while it's upcoming; everyone else asks about that class
 const getSlotRequest = (item, day, hall) => {
     if (item.level === BEGINNER_LEVEL) {
         const group = groupForStyle(item.name);
-        return [waitlistMessage(group), {
+        return [signUpMessage(group), {
             title: `Grupa ${item.name} a început deja`,
-            subtitle: `Intră pe lista de așteptare pentru grupa nouă de ${group.name}, care începe ${group.startsOn}.`,
+            subtitle: `Următoarea grupă de ${group.name} începe ${group.startsOn}. Prima oră e gratuită.`,
+            page: group.page,
         }];
     }
     if (item.level === KIDS_LEVEL && isDanceLandUpcoming()) {
@@ -133,6 +136,11 @@ function ScheduleTable({ openInscriere }) {
                                         classes.map((item, index) => {
                                             const run = () => {
                                                 const [message, dialog] = getSlotRequest(item, day, hallGroup.hall);
+                                                if (dialog.page) {
+                                                    track('Sign Up Link Clicked', { cta_location: 'timetable' });
+                                                    navigate(dialog.page);
+                                                    return;
+                                                }
                                                 openInscriere(message, { ...dialog, enquiry: getSlotEnquiry(item) });
                                             };
                                             return (

@@ -54,7 +54,7 @@
 
 .team-card-infinite:hover {
     transform: scale(1.03);
-    box-shadow: 0 20px 40px rgba(255, 112, 51, 0.5);
+    box-shadow: 0 20px 40px rgba(196, 67, 26, 0.5);
 }
 
 .card-photo-wrapper {
@@ -139,7 +139,7 @@
     font-family: 'Georgia', serif !important;
     display: block;
     margin-top: 15px;
-    color: var(--c-secondary);
+    color: var(--c-secondary-bright);
     font-weight: 800;
     font-size: 0.9rem;
     text-decoration: none;

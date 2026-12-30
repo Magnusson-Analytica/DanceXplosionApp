@@ -1,10 +1,10 @@
 import React from 'react';
 import './ClassDetails.css'; 
 
-import SalsaPhoto from '../../../assets/images/salsaphoto.jpg';
-import BachataPhoto from '../../../assets/images/bachataphoto.jpg';
+import SalsaPhoto from '../../../assets/images/salsaphoto.webp';
+import BachataPhoto from '../../../assets/images/bachataphoto.webp';
 import KizombaPhoto from '../../../assets/images/kizomba.jpg'; 
-import MixPhoto from '../../../assets/images/salsabachata2.jpg';
+import MixPhoto from '../../../assets/images/salsabachata2.webp';
 
 
 function ClassDetails() {
